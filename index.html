@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Junior ❤️</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ font-family:'Trebuchet MS',sans-serif;
+ text-align:center;
+ color:#68445f;
+ background:linear-gradient(135deg,#ffe0ef,#f0ddff,#fff0e8);
+ overflow-x:hidden;
+}
+
+.card {
+ width:100%;
+ max-width:440px;
+ padding:28px 22px;
+ background:#ffffffdc;
+ border-radius:28px;
+ box-shadow:0 12px 40px #bd83b455;
+ position:relative;
+ z-index:2;
+}
+
+.screen { display:none; animation:fade 1s; }
+.screen.active { display:block; }
+
+h1 { color:#d65b9b; font-size:30px; }
+h2 { color:#c45d99; }
+
+p { line-height:1.8; font-size:16px; }
+
+.cat {
+ width:100%;
+ max-width:340px;
+ border-radius:18px;
+ margin:18px auto;
+ display:block;
+}
+
+button {
+ border:0;
+ border-radius:35px;
+ padding:15px 28px;
+ background:linear-gradient(90deg,#ef83bd,#b98af4);
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 7px 20px #d99bc966;
+}
+
+button:active { transform:scale(.96); }
+
+.letter {
+ background:#fff5fa;
+ border:1px dashed #e7a2c7;
+ border-radius:18px;
+ padding:15px;
+}
+
+.heart {
+ position:fixed;
+ bottom:-30px;
+ animation:float 7s linear forwards;
+ pointer-events:none;
+}
+
+@keyframes fade {
+ from { opacity:0; transform:translateY(15px); }
+ to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes float {
+ to { transform:translateY(-110vh) rotate(360deg); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<section class="screen active" id="s1">
+ <h1>Happy Birthday, Junior! 🎀</h1>
+
+ <img class="cat"
+ src="https://felisaans.github.io/cute-birthday-website/assets/hero.gif"
+ alt="Funny dancing birthday cats">
+
+ <p>A little surprise made just for you... 💗</p>
+ <p>Ready to open your gift?</p>
+ <button onclick="next(2)">Open it &lt;3</button>
+</section>
+
+<section class="screen" id="s2">
+ <h1>It's Your Special Day! 🎂</h1>
+
+ <img class="cat"
+ src="https://felisaans.github.io/cute-birthday-website/assets/hero.gif"
+ alt="Birthday cats dancing">
+
+ <p>More smiles, more laughter, more beautiful memories!</p>
+ <p>Today, the celebration is all yours. 🌸</p>
+
+ <button onclick="next(3)">Read Your Letter 💌</button>
+</section>
+
+<section class="screen" id="s3">
+ <h2>Dear Vriddhi, ❤️</h2>
+
+ <div class="letter">
+ <p>
+ May you love yourself more deeply,
+ never lose your beautiful smile,
+ and always find the courage to follow what your heart truly desires.
+ </p>
+
+ <p>
+ Keep shining, keep smiling, and never stop being your Wonderful self.
+ May life give you endless reasons to smile,
+ dreams to chase, and happiness to cherish.
+ </p>
+ </div>
+
+ <p>Sending you lots of happiness! 💗</p>
+ <button onclick="next(4)">One Last Surprise ✨</button>
+</section>
+
+<section class="screen" id="s4">
+ <h1>Keep Blooming, Junior! 🌷</h1>
+
+ <div style="font-size:65px">🐱💕🐱</div>
+
+ <p>
+ Keep smiling, keep growing,
+ and never stop being the wonderful person you are.
+ </p>
+
+ <h2>Happy Birthday Once Again! 🎂</h2>
+ <p>May your world always be full of love and laughter.</p>
+
+ <p style="color:#d65b9b">
+ Made with heart, from Smarty...😎
+ </p>
+
+ <button onclick="next(1)">Watch Again ↻</button>
+</section>
+
+</div>
+
+<script>
+function next(number) {
+ document.querySelectorAll('.screen').forEach(screen => {
+  screen.classList.remove('active');
+ });
+
+ document.getElementById('s'+number).classList.add('active');
+ createHearts();
+}
+
+function createHearts() {
+ for(let i=0;i<12;i++) {
+  const heart=document.createElement('div');
+  heart.className='heart';
+  heart.innerHTML=['💗','💕','🌸','✨','🐾'][
+   Math.floor(Math.random()*5)
+  ];
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.animationDelay=Math.random()*2+'s';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+ }
+}
+
+createHearts();
+</script>
+
+</body>
+</html>
